@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Задачи</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --text: #1e293b;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --danger: #ef4444;
+      --danger-hover: #dc2626;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      padding: 10px;
+	  min-width: 400px;
+    }
+
+    .todo-app {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 440px;
+      padding: 15px;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+      border: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: var(--text);
+    }
+
+    .input-container {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 12px 16px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+    }
+
+    .btn-add {
+      padding: 12px 18px;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn-add:hover {
+      background-color: var(--primary-hover);
+    }
+
+    /* Панель фильтров и счетчика */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+
+    .counter {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .filters {
+      display: flex;
+      gap: 4px;
+    }
+
+    .filter-btn {
+      background: none;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color 0.2s, background-color 0.2s;
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      color: var(--primary);
+      background-color: rgba(79, 70, 229, 0.1);
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 7px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      transition: border-color 0.2s, opacity 0.2s, box-shadow 0.2s;
+      cursor: grab;
+    }
+
+    li:active {
+      cursor: grabbing;
+    }
+
+    li.dragging {
+      opacity: 0.4;
+      border-style: dashed;
+      border-color: var(--primary);
+    }
+
+    li:hover {
+      border-color: #cbd5e1;
+    }
+
+    .drag-handle {
+      color: var(--text-muted);
+      margin-right: 8px;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .task-content {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .task-text {
+      font-size: 15px;
+      color: var(--text);
+      word-break: break-word;
+      transition: color 0.2s, text-decoration-color 0.2s;
+    }
+
+    li.completed .task-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .btn-delete {
+      background: transparent;
+      border: none;
+      color: var(--danger);
+      font-size: 20px;
+      line-height: 1;
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s, color 0.2s;
+      margin-left: 8px;
+    }
+
+    .btn-delete:hover {
+      background-color: #fef2f2;
+      color: var(--danger-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="todo-app">
+    <h2>Список задач</h2>
+    
+    <div class="input-container">
+      <input type="text" id="taskInput" placeholder="Что нужно сделать?" onkeydown="handleKeyPress(event)">
+      <button class="btn-add" onclick="addTask()">Добавить</button>
+    </div>
+
+    <div class="controls">
+      <span class="counter" id="taskCounter">Осталось: 0</span>
+      <div class="filters">
+        <button class="filter-btn active" onclick="setFilter('all', this)">Все</button>
+        <button class="filter-btn" onclick="setFilter('active', this)">Активные</button>
+        <button class="filter-btn" onclick="setFilter('completed', this)">Завершенные</button>
+      </div>
+    </div>
+
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    let currentFilter = 'all';
+
+    document.addEventListener('DOMContentLoaded', loadTasks);
+
+    function getTasksFromStorage() {
+      return JSON.parse(localStorage.getItem('tasks')) || [];
+    }
+
+    function saveTasksToStorage(tasks) {
+      localStorage.setItem('tasks', JSON.stringify(tasks));
+    }
+
+    function loadTasks() {
+      const tasks = getTasksFromStorage();
+      const taskList = document.getElementById('taskList');
+      taskList.innerHTML = '';
+      
+      tasks.forEach((task, index) => {
+        // Пропускаем задачи, не подпадающие под фильтр
+        if (currentFilter === 'active' && task.completed) return;
+        if (currentFilter === 'completed' && !task.completed) return;
+
+        const li = document.createElement('li');
+        li.draggable = true;
+        li.dataset.index = index;
+
+        if (task.completed) {
+          li.classList.add('completed');
+        }
+
+        li.innerHTML = `
+          <div class="task-content">
+            <span class="drag-handle">⋮⋮</span>
+            <input type="checkbox" ${task.completed ? 'checked' : ''} onchange="toggleTask(${index})">
+            <span class="task-text">${escapeHtml(task.text)}</span>
+          </div>
+          <button class="btn-delete" onclick="deleteTask(${index})" title="Удалить">&times;</button>
+        `;
+
+        addDragEvents(li);
+        taskList.appendChild(li);
+      });
+
+      updateCounter();
+    }
+
+    function addTask() {
+      const input = document.getElementById('taskInput');
+      const text = input.value.trim();
+
+      if (text !== '') {
+        const tasks = getTasksFromStorage();
+        tasks.push({ text: text, completed: false });
+        saveTasksToStorage(tasks);
+        input.value = '';
+        loadTasks();
+      }
+    }
+
+    function toggleTask(index) {
+      const tasks = getTasksFromStorage();
+      tasks[index].completed = !tasks[index].completed;
+      saveTasksToStorage(tasks);
+      loadTasks();
+    }
+
+    function deleteTask(index) {
+      const tasks = getTasksFromStorage();
+      tasks.splice(index, 1);
+      saveTasksToStorage(tasks);
+      loadTasks();
+    }
+
+    function setFilter(filter, button) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+      button.classList.add('active');
+      loadTasks();
+    }
+
+    function updateCounter() {
+      const tasks = getTasksFromStorage();
+      const activeCount = tasks.filter(t => !t.completed).length;
+      document.getElementById('taskCounter').textContent = `Осталось: ${activeCount}`;
+    }
+
+    function handleKeyPress(event) {
+      if (event.key === 'Enter') {
+        addTask();
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    /* Логика Drag-and-Drop */
+    let draggedIndex = null;
+
+    function addDragEvents(li) {
+      li.addEventListener('dragstart', (e) => {
+        draggedIndex = Number(li.dataset.index);
+        li.classList.add('dragging');
+        e.dataTransfer.effectAllowed = 'move';
+      });
+
+      li.addEventListener('dragend', () => {
+        li.classList.remove('dragging');
+      });
+
+      li.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        e.dataTransfer.dropEffect = 'move';
+      });
+
+      li.addEventListener('drop', (e) => {
+        e.preventDefault();
+        const targetIndex = Number(li.dataset.index);
+
+        if (draggedIndex !== null && draggedIndex !== targetIndex) {
+          const tasks = getTasksFromStorage();
+          const [movedTask] = tasks.splice(draggedIndex, 1);
+          tasks.splice(targetIndex, 0, movedTask);
+          saveTasksToStorage(tasks);
+          loadTasks();
+        }
+      });
+    }
+	
+	window.addEventListener('DOMContentLoaded', () => {
+      window.resizeTo(450, 1000);
+    });
+  </script>
+
+</body>
+</html>
