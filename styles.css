@@ -28,6 +28,7 @@ body {
 }
 
 .todo-app {
+  position: relative;
   background: var(--card-bg);
   width: 100%;
   max-width: 440px;
@@ -35,6 +36,31 @@ body {
   border-radius: var(--radius);
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
   border: 1px solid var(--border);
+}
+
+.btn-faq {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.btn-faq:hover {
+  color: var(--primary);
+  border-color: var(--primary);
 }
 
 h2 {
@@ -226,4 +252,74 @@ li.completed .task-text {
 
 .btn-reset.hidden {
   display: none;
+}
+
+.faq-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 10;
+}
+
+.faq-overlay.hidden {
+  display: none;
+}
+
+.faq-modal {
+  position: relative;
+  background: var(--card-bg);
+  width: 100%;
+  max-width: 400px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 24px 20px 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.2);
+}
+
+.faq-modal h3 {
+  font-size: 18px;
+  margin-bottom: 14px;
+  color: var(--text);
+}
+
+.faq-modal dt {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  margin-top: 12px;
+}
+
+.faq-modal dt:first-child {
+  margin-top: 0;
+}
+
+.faq-modal dd {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.btn-faq-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.btn-faq-close:hover {
+  background-color: var(--bg);
+  color: var(--text);
 }

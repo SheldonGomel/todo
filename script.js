@@ -95,6 +95,16 @@ function toggleResetButton() {
   document.getElementById('resetBtn').classList.toggle('hidden');
 }
 
+function toggleFaq() {
+  document.getElementById('faqOverlay').classList.toggle('hidden');
+}
+
+function closeFaqOnOverlay(event) {
+  if (event.target === event.currentTarget) {
+    toggleFaq();
+  }
+}
+
 function handleKeyPress(event) {
   if (event.key === 'Enter') {
     addTask();

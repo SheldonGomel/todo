@@ -10,6 +10,8 @@
 <body>
 
   <div class="todo-app">
+    <button class="btn-faq" onclick="toggleFaq()" title="Помощь" aria-label="Помощь">?</button>
+
     <h2 ondblclick="toggleResetButton()">Список задач</h2>
 
     <button id="resetBtn" class="btn-reset hidden" onclick="resetAllTasks()">Сбросить все в невыполненные</button>
@@ -29,6 +31,17 @@
     </div>
 
     <ul id="taskList"></ul>
+  </div>
+
+  <div id="faqOverlay" class="faq-overlay hidden" onclick="closeFaqOnOverlay(event)">
+    <div class="faq-modal">
+      <button class="btn-faq-close" onclick="toggleFaq()" aria-label="Закрыть">&times;</button>
+      <h3>Частые вопросы</h3>
+      <dl>
+        <dt>Как открыть скрытую кнопку сброса?</dt>
+        <dd>Дважды кликните по заголовку «Список задач».</dd>
+      </dl>
+    </div>
   </div>
 
   <script src="script.js"></script>
